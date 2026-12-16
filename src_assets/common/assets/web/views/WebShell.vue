@@ -1,6 +1,6 @@
 <template>
   <div v-if="embedded" class="m-app m-web-embedded">
-    <MPinHost ref="pinHost" storage-key="web-home" :locale="String(uiLocale)" :forward="forwardPin"><component :is="VIEWS[embeddedId]" :key="embeddedId" /></MPinHost>
+    <MPinHost ref="pinHost" storage-key="web-home" :locale="String(uiLocale)" :forward="forwardPin"><SessionSwitchBar /><component :is="VIEWS[embeddedId]" :key="embeddedId" /></MPinHost>
     <!-- the page inside the control panel is a document of its own: its rows (a setting, a client, an application, a line of the log) get the window's menu here; what the panel owns (search, connect, restart) stays the panel's -->
     <MContextMenu ref="contextMenu" @select="onContextSelect" />
     <MContextProvider :locale="String(uiLocale)" :callbacks="embeddedCtxCallbacks" :capabilities="{ product: 'web', developer: developerMode.enabled.value }" />
@@ -85,6 +85,7 @@ import PendingHosts from '../components/layout/PendingHosts.vue'
 import WebDialogHost from '../components/layout/WebDialogHost.vue'
 import { registerPending } from '../composables/pendingSources.js'
 import ConfirmDialog from '../components/common/ConfirmDialog.vue'
+import SessionSwitchBar from '../components/common/SessionSwitchBar.vue'
 import { useLogout } from '../composables/useLogout.js'
 import { fetchLogTail } from '../composables/useLogs.js'
 import { useAudioDevices } from '../composables/useAudioDevices.js'

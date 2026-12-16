@@ -174,9 +174,9 @@ namespace confighttp::local_auth_token {
         entries.push_back(entry);
       };
       add_entry(material.system_sid, GENERIC_ALL);
-      add_entry(material.administrators_sid, GENERIC_READ);
+      add_entry(material.administrators_sid, GENERIC_READ | DELETE);
       if (material.user_sid && !EqualSid(material.user_sid, material.administrators_sid)) {
-        add_entry(material.user_sid, GENERIC_READ);
+        add_entry(material.user_sid, GENERIC_READ | DELETE);
       }
 
       if (SetEntriesInAclW(static_cast<ULONG>(entries.size()), entries.data(), nullptr, &material.acl) != ERROR_SUCCESS) {

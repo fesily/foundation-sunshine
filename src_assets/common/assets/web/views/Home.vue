@@ -21,6 +21,8 @@
       <MDriverGuardNotice :guard="driverGuard" :locale="String(locale)" :open="openExternalUrl" @dismiss="dismissDriver" @retry="retryProbe" />
       <MStartupProblems v-if="startup.length" :problems="startup" :locale="String(locale)" @logs="go('troubleshooting')" @fix="onStartupFix" />
 
+      <SessionSwitchBar />
+
       <MAnnouncementStrip v-if="announcements.top.value" :item="announcements.top.value" :total="announcements.unread.value" :texts="announceTexts" @dismiss="announcements.dismiss" @open-url="openExternalUrl" @open-list="announceOpen = true" />
       <MHomeDash v-model:edit="edit" :cards="cards" :details="allDetails" :ctx="dashCtx" storage-key="web-home" :texts="dashTexts" :config="hostConfig" :locale="locale" :layout-store="layoutStore" @action="onAction" />
     </MPage>
@@ -73,6 +75,7 @@ import { useVddSettings } from '../composables/useVddSettings.js'
 import { useSharedConfig } from '../composables/configStore.js'
 import { hasOpened, lazyPane } from '../utils/lazyPane.js'
 import ConfirmDialog from '../components/common/ConfirmDialog.vue'
+import SessionSwitchBar from '../components/common/SessionSwitchBar.vue'
 import { VERSION_CHECK_STATUS, useVersion } from '../composables/useVersion.js'
 import { useLogs } from '../composables/useLogs.js'
 import { useSetupWizard } from '../composables/useSetupWizard.js'

@@ -93,6 +93,53 @@ target_link_libraries(sunshinesvc
         sunshine_project_options)
 target_compile_options(sunshinesvc PRIVATE ${SUNSHINE_COMPILE_OPTIONS})
 
+add_executable(sunshine-session-host
+        session_host.cpp
+        child_session.cpp
+        rdp_activex_host.cpp)
+set_target_properties(sunshine-session-host PROPERTIES
+        CXX_STANDARD 23
+        CXX_STANDARD_REQUIRED ON)
+target_compile_definitions(sunshine-session-host PRIVATE UNICODE _UNICODE TASK_RUN_USE_SESSION_ID=4)
+target_link_libraries(sunshine-session-host
+        PRIVATE Threads::Threads
+        user32
+        gdi32
+        ole32
+        oleaut32
+        uuid
+        wtsapi32
+        advapi32
+        shell32
+        taskschd
+        ${PLATFORM_LIBRARIES}
+        sunshine_project_options)
+target_compile_options(sunshine-session-host PRIVATE ${SUNSHINE_COMPILE_OPTIONS})
+
+add_executable(sunshine-session-bridge
+        session_bridge.cpp
+        child_session.cpp)
+set_target_properties(sunshine-session-bridge PROPERTIES
+        CXX_STANDARD 23
+        CXX_STANDARD_REQUIRED ON)
+target_compile_definitions(sunshine-session-bridge PRIVATE UNICODE _UNICODE TASK_RUN_USE_SESSION_ID=4)
+target_link_libraries(sunshine-session-bridge
+        PRIVATE Threads::Threads
+        ws2_32
+        user32
+        gdi32
+        ole32
+        oleaut32
+        uuid
+        wtsapi32
+        advapi32
+        shell32
+        taskschd
+        nlohmann_json::nlohmann_json
+        ${PLATFORM_LIBRARIES}
+        sunshine_project_options)
+target_compile_options(sunshine-session-bridge PRIVATE ${SUNSHINE_COMPILE_OPTIONS})
+
 add_executable(qiin-tabtip qiin-tabtip.cpp)
 set_target_properties(qiin-tabtip PROPERTIES CXX_STANDARD 23)
 target_compile_definitions(qiin-tabtip PRIVATE UNICODE _UNICODE)
