@@ -116,7 +116,7 @@ target_link_libraries(sunshine-session-host
         sunshine_project_options)
 target_compile_options(sunshine-session-host PRIVATE ${SUNSHINE_COMPILE_OPTIONS})
 
-add_executable(sunshine-session-bridge
+add_executable(sunshine-session-bridge WIN32
         session_bridge.cpp
         child_session.cpp)
 set_target_properties(sunshine-session-bridge PROPERTIES

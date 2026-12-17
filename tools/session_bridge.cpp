@@ -11,6 +11,7 @@
 #endif
 // clang-format off
 #include <windows.h>
+#include <shellapi.h>
 #include <tlhelp32.h>
 #include <winsock2.h>
 #include <ws2tcpip.h>
@@ -571,8 +572,16 @@ namespace {
   }
 }
 
-int
-wmain(int argc, wchar_t **argv) {
+int WINAPI
+wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
+  int argc = 0;
+  LPWSTR *argv = CommandLineToArgvW(GetCommandLineW(), &argc);
+  if (!argv) return 1;
+  auto finish = [&](int code) {
+    LocalFree(argv);
+    return code;
+  };
+
   g_exe_dir = module_dir();
   g_work_dir = g_exe_dir;
   g_core_exe = path_join(g_exe_dir, L"sunshine.exe");
@@ -595,21 +604,21 @@ wmain(int argc, wchar_t **argv) {
     else if (arg == L"--port" && i + 1 < argc) g_port = _wtoi(argv[++i]);
   }
   g_log_path = path_join(g_config_dir, L"session-bridge.log");
-  if (autostart) return install_autostart();
+  if (autostart) return finish(install_autostart());
   if (!bridge_mode) {
-    printf("usage: sunshine-session-bridge bridge [--force] [--core <exe>] [--host <exe>] [--config-dir <dir>] [--workdir <dir>] [--port N]\n");
-    printf("       sunshine-session-bridge install-autostart\n");
-    return 1;
+    log_line("usage: sunshine-session-bridge bridge [--force] [--core <exe>] [--host <exe>] [--config-dir <dir>] [--workdir <dir>] [--port N]");
+    return finish(1);
   }
   // HKCU Run is shared by every session of the user. Only the console session
   // (non-RDP) owns the bridge; an auto-start copy in a child session exits.
   if (!force && session_is_rdp(current_session_id())) {
     log_line("bridge: current session is RDP/child; exiting");
-    return 0;
+    return finish(0);
   }
   if (read_token_file().empty()) {
     log_line("bridge: warning: local-auth.token missing; requests will be rejected until it exists");
   }
   log_line("bridge: starting session=" + std::to_string(current_session_id()) + " core=" + to_utf8(g_core_exe) + " config=" + to_utf8(g_config_dir));
-  return run_http_server();
+  const int result = run_http_server();
+  return finish(result);
 }
